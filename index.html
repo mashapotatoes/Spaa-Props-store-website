@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPAA Props Store</title>
+    <style>
+        /* --- Reset default spacing --- */
+        body {
+            margin: 0;
+            font-family: 'Poppins', Arial, sans-serif;
+            background-color: #3b0a24; /* deep burgundy */
+            color: #f5e6cc; /* light gold-beige text */
+        }
+
+        /* --- Header --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: #1e1e1e; /* dark header */
+        }
+
+        header img {
+            width: 50px;
+            height: auto;
+            vertical-align: middle;
+        }
+
+        header h1 {
+            font-size: 22px;
+            margin: 0;
+            display: inline-block;
+            color: #f5e6cc;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #f5e6cc;
+            margin: 0 15px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #ffd27f; /* gold hover effect */
+        }
+
+        /* --- Main Section --- */
+        main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 80px 100px;
+        }
+
+        .intro-text {
+            max-width: 50%;
+        }
+
+        .intro-text h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .intro-text p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .buttons a {
+            text-decoration: none;
+            background-color: #d4a053;
+            color: #1e1e1e;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .buttons a:hover {
+            background-color: #ffcf70;
+        }
+
+        /* --- Image --- */
+        .props-image {
+            border-radius: 10px;
+            width: 350px;
+            height: auto;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #1e1e1e;
+            color: #f5e6cc;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div>
+            <img src="img/logo.jpg" alt="SPAA Props Store logo">
+            <h1>SPAA Props Store</h1>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="signup.html">Sign Up</a>
+            <a href="prop-items.html">Prop Items</a>
+            <a href="bookings.html">Bookings</a>
+            <a href="return.html">Return Items</a>
+            <a href="contacts.html">Contacts</a>
+            <a href="help.html">Help</a>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <div class="intro-text">
+            <h2>Welcome to the SPAA Props Store!</h2>
+            <p>Borrow, book, and return props easily for your productions.</p>
+
+            <div class="buttons">
+                <a href="Signup.html">Sign Up</a>
+                <a href="propitems.html">View Props</a>
+                <a href="bookings.html">Book an Item</a>
+            </div>
+        </div>
+
+        <img src="img/photo.jpg" alt="Props on shelf" class="props-image">
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        &copy; 2025 SPAA Props Store | Sharjah Performing Arts Academy
+    </footer>
+
+</body>
+</html>

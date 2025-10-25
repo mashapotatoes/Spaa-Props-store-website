@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Admin - View Signups</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background:#f6f6f6; }
+    table { border-collapse: collapse; width:100%; background:#fff; }
+    th, td { padding:8px 10px; border:1px solid #ddd; text-align:left; }
+    th { background:#333; color:#fff; }
+    .controls { margin:12px 0; }
+    button { padding:8px 12px; margin-right:8px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <h2>Admin — Registered Users</h2>
+  <div class="controls">
+    <button id="refreshBtn">Refresh</button>
+    <button id="exportBtn">Export CSV</button>
+    <button id="clearAllBtn">Delete All Users</button>
+  </div>
+
+  <div id="noUsers" style="display:none;">No users found in localStorage.</div>
+  <table id="usersTable" style="display:none;">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Student ID</th>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Password</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    const refreshBtn = document.getElementById('refreshBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const clearAllBtn = document.getElementById('clearAllBtn');
+    const usersTable = document.getElementById('usersTable');
+    const tbody = usersTable.querySelector('tbody');
+    const noUsers = document.getElementById('noUsers');
+
+    function loadUsers() {
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      tbody.innerHTML = '';
+      if (!users.length) {
+        usersTable.style.display = 'none';
+        noUsers.style.display = 'block';
+        return;
+      }
+      usersTable.style.display = 'table';
+      noUsers.style.display = 'none';
+      users.forEach((u, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${i+1}</td>
+          <td>${u.studentId || ''}</td>
+          <td>${u.fullName || ''}</td>
+          <td>${u.email || ''}</td>
+          <td>${u.password || ''}</td>
+          <td>
+            <button data-index="${i}" class="delBtn">Delete</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+      document.querySelectorAll('.delBtn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const idx = Number(e.currentTarget.dataset.index);
+          deleteUser(idx);
+        });
+      });
+    }
+
+    function deleteUser(index) {
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      if (index < 0 || index >= users.length) return;
+      if (!confirm(`Delete user ${users[index].fullName || users[index].email}?`)) return;
+      users.splice(index, 1);
+      localStorage.setItem('users', JSON.stringify(users));
+      loadUsers();
+    }
+
+    function clearAllUsers() {
+      if (!confirm('Delete ALL users from localStorage? This cannot be undone.')) return;
+      localStorage.removeItem('users');
+      loadUsers();
+    }
+
+    function exportCSV() {
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      if (!users.length) { alert('No users to export.'); return; }
+      const rows = [['Student ID','Full Name','Email','Password']];
+      users.forEach(u => rows.push([u.studentId||'', u.fullName||'', u.email||'', u.password||'']));
+      const csv = rows.map(r => r.map(cell => `"${String(cell).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'users_export.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    refreshBtn.addEventListener('click', loadUsers);
+    exportBtn.addEventListener('click', exportCSV);
+    clearAllBtn.addEventListener('click', clearAllUsers);
+
+    loadUsers();
+  </script>
+</body>
+</html>
